@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+git log --all --format= --name-only --diff-filter=d | sort -u | sh .githooks/blocked-files.sh
+command -v gitleaks >/dev/null || { echo "Refused: install gitleaks first (see CLAUDE.md)." >&2; exit 1; }
+gitleaks git --redact --no-banner --log-level warn --log-opts=--all .
