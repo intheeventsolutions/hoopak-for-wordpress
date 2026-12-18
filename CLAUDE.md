@@ -28,7 +28,7 @@ A small, free WordPress plugin that loads the Hoopak embed widget. The app is a 
 - `includes/contract.php` and `readme.txt` are generated. Edit `readme.template.txt`, or change the app and sync.
 - Never write a price, trial length, message limit or plan feature here. Link to the pricing page.
 - Australian English, no slang, no emoji, no em dashes.
-- Every function, constant and option starts with `aubizchat_`. That prefix, the option name and the address `australian-business-chatbot` are permanent.
+- Every function, constant and option starts with `aubizchat_`. That prefix, the option name and the address `australian-business-chatbot` are permanent. The repository is called `hoopak-for-wordpress`; never rename the plugin to match it, because WordPress doesn't allow "wordpress" in a plugin's address.
 - Check who is asking (`manage_options` and the nonce), validate what comes in, and escape what goes out, at the point it's printed.
 - Keep the script's address and `data-bot` on one tag. The widget and the app's website check both need it.
 - Nothing contacts Hoopak until the owner saves a chat link. No tracking, adverts or site-wide notices.
