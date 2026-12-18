@@ -1,5 +1,5 @@
 {
-  "name": "australian-business-chatbot",
+  "name": "australian-business-chatbot-by-hoopak",
   "private": true,
   "license": "GPL-2.0-or-later",
   "type": "module",
@@ -13,7 +13,7 @@
     "check": "node bin/generate.mjs --check && sh bin/php.sh tests/unit.php",
     "wp": "wp-env",
     "test:e2e": "playwright test",
-    "plugin-check": "sh bin/wp.sh plugin check australian-business-chatbot --error-severity=1 --warning-severity=1"
+    "plugin-check": "sh bin/wp.sh plugin check australian-business-chatbot-by-hoopak --error-severity=1 --warning-severity=1"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

@@ -9,7 +9,7 @@
  * Author URI:        https://hoopak.com.au/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       australian-business-chatbot
+ * Text Domain:       australian-business-chatbot-by-hoopak
  *
  * @package Australian_Business_Chatbot
  */

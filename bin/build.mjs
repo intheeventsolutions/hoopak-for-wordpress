@@ -1,11 +1,11 @@
-// Builds dist/australian-business-chatbot/ and its zip from a fixed list of
+// Builds dist/australian-business-chatbot-by-hoopak/ and its zip from a fixed list of
 // files, so anything else in this folder can never reach owners.
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const FILES = [
-  'australian-business-chatbot.php',
+  'australian-business-chatbot-by-hoopak.php',
   'uninstall.php',
   'readme.txt',
   'LICENSE',
@@ -16,7 +16,7 @@ const FILES = [
   'includes/pages.php',
   'includes/settings.php',
 ];
-const NAME = 'australian-business-chatbot';
+const NAME = 'australian-business-chatbot-by-hoopak';
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 
