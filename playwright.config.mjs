@@ -3,5 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   workers: 1,
+  timeout: 20_000,
+  maxFailures: 3,
   use: { baseURL: 'http://localhost:8899', trace: 'off' },
 });

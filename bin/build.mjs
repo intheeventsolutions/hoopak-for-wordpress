@@ -1,7 +1,7 @@
 // Builds dist/australian-business-chatbot/ and its zip from a fixed list of
 // files, so anything else in this folder can never reach owners.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const FILES = [
@@ -21,7 +21,12 @@ const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 
 execFileSync('node', [join(root, 'bin', 'generate.mjs'), '--check'], { stdio: 'inherit' });
-rmSync(dist, { recursive: true, force: true });
+// Emptied, not removed: the test WordPress has the plugin's folder mounted.
+mkdirSync(join(dist, NAME), { recursive: true });
+for (const name of readdirSync(join(dist, NAME))) {
+  rmSync(join(dist, NAME, name), { recursive: true, force: true });
+}
+rmSync(join(dist, `${NAME}.zip`), { force: true });
 for (const file of FILES) {
   mkdirSync(dirname(join(dist, NAME, file)), { recursive: true });
   cpSync(join(root, file), join(dist, NAME, file));

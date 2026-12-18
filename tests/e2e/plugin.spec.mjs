@@ -59,6 +59,7 @@ test('loads nothing until connected, then one tag the app recognises', async ({ 
   expect(found[0]).toContain(`src="${APP}/widget.js"`);
   expect(found[0]).toContain('data-bot="shear-bliss"');
   expect(found[0]).toContain(' async');
+  expect(found[0]).toContain('data-no-optimize="1"');
   expect(await tags(page, '/sample-page/')).toHaveLength(1);
 });
 

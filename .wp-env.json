@@ -1,5 +1,5 @@
 {
-  "core": null,
+  "core": "https://wordpress.org/wordpress-7.2.zip",
   "phpVersion": "8.3",
   "port": 8899,
   "testsEnvironment": false,

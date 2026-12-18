@@ -51,6 +51,8 @@ function aubizchat_script_tag( $tag, $handle ) {
 	$html = new WP_HTML_Tag_Processor( $tag );
 	if ( $html->next_tag( 'script' ) ) {
 		$html->set_attribute( 'data-bot', aubizchat_settings()['link'] );
+		// LiteSpeed Cache would otherwise merge the script into another file, where it can't read its id.
+		$html->set_attribute( 'data-no-optimize', '1' );
 	}
 	return $html->get_updated_html();
 }
