@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-Please report security problems privately: use "Report a vulnerability" on this repository's Security tab, or email support@hoopak.com.au. Please don't open a public issue. We aim to reply within 2 business days.
+Please report security problems privately: use "Report a vulnerability" on this repository's Security tab, or email support@hoopak.com.au. Please don't open a public issue.
 
 ## What the plugin does and doesn't hold
 

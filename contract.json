@@ -1,0 +1,124 @@
+{
+  "productName": "Hoopak",
+  "appOrigin": "https://app.hoopak.com.au",
+  "marketingUrl": "https://hoopak.com.au/",
+  "pricingUrl": "https://hoopak.com.au/pricing/",
+  "signupUrl": "https://app.hoopak.com.au/signup",
+  "shareUrl": "https://app.hoopak.com.au/app/share",
+  "termsUrl": "https://app.hoopak.com.au/terms",
+  "privacyUrl": "https://app.hoopak.com.au/privacy",
+  "supportEmail": "support@hoopak.com.au",
+  "shareScreen": "Share your chatbot",
+  "copyLinkLabel": "Copy link",
+  "chatbotIdPattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+  "chatbotIdMax": 60,
+  "pagePattern": "^\\/([a-z0-9\\-._~%!$&'()*+,;=:@]+(\\/[a-z0-9\\-._~%!$&'()*+,;=:@]+)*)?$",
+  "pageMax": 200,
+  "pagesMax": 20,
+  "cases": {
+    "id": "example-business",
+    "chatLink": "https://app.hoopak.com.au/c/example-business",
+    "websiteCode": "<script src=\"https://app.hoopak.com.au/widget.js\" data-bot=\"example-business\" async></script>",
+    "typedPages": [
+      {
+        "typed": "/checkout",
+        "path": "/checkout"
+      },
+      {
+        "typed": "checkout/",
+        "path": "/checkout"
+      },
+      {
+        "typed": "example.com.au/Blog/",
+        "path": "/blog"
+      },
+      {
+        "typed": "https://example.com.au/blog/post?x=1#top",
+        "path": "/blog/post"
+      },
+      {
+        "typed": "example.com.au",
+        "path": "/"
+      },
+      {
+        "typed": "/",
+        "path": "/"
+      },
+      {
+        "typed": "index.html",
+        "path": "/"
+      },
+      {
+        "typed": "/services/index.php",
+        "path": "/services"
+      },
+      {
+        "typed": "//blog//posts",
+        "path": "/blog/posts"
+      },
+      {
+        "typed": "",
+        "path": null
+      },
+      {
+        "typed": "my blog",
+        "path": null
+      },
+      {
+        "typed": "/<script>",
+        "path": null
+      },
+      {
+        "typed": "/a\"b",
+        "path": null
+      },
+      {
+        "typed": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": null
+      }
+    ],
+    "listedPages": [
+      "/",
+      "/blog",
+      "/landing/spring"
+    ],
+    "openedPages": [
+      {
+        "path": "/",
+        "listed": true
+      },
+      {
+        "path": "/index.php",
+        "listed": true
+      },
+      {
+        "path": "/about",
+        "listed": false
+      },
+      {
+        "path": "/blog",
+        "listed": true
+      },
+      {
+        "path": "/Blog/My-First-Post/",
+        "listed": true
+      },
+      {
+        "path": "/blogger",
+        "listed": false
+      },
+      {
+        "path": "/landing",
+        "listed": false
+      },
+      {
+        "path": "/landing/spring/",
+        "listed": true
+      },
+      {
+        "path": "/landing/springtime",
+        "listed": false
+      }
+    ]
+  }
+}

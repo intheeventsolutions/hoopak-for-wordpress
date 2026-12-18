@@ -1,0 +1,33 @@
+# Publishes a version to the WordPress plugin directory. Runs only for a
+# version tag, and waits for approval: the password is in the protected
+# "release" environment, which no pull request can use.
+name: Release
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sh bin/scan-secrets.sh
+      - run: npm run check
+      - run: npm run build
+      - name: The tag must be the plugin's version, on main
+        run: |
+          grep -qx "Stable tag: $GITHUB_REF_NAME" readme.txt
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: australian-business-chatbot
+          BUILD_DIR: dist/australian-business-chatbot

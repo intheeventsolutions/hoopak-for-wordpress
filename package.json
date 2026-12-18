@@ -1,0 +1,22 @@
+{
+  "name": "australian-business-chatbot",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "generate": "node bin/generate.mjs",
+    "sync": "node bin/sync.mjs",
+    "build": "node bin/build.mjs",
+    "check": "node bin/generate.mjs --check && sh bin/php.sh tests/unit.php",
+    "wp": "wp-env",
+    "test:e2e": "playwright test",
+    "plugin-check": "sh bin/wp.sh plugin check australian-business-chatbot --error-severity=1 --warning-severity=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@wordpress/env": "^12.4.1"
+  }
+}
