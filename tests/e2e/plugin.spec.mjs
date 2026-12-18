@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 
 const APP = 'https://app.hoopak.com.au';
-const PAGE = '/wp-admin/options-general.php?page=australian-business-chatbot';
+const PAGE = '/wp-admin/options-general.php?page=australian-business-chatbot-by-hoopak';
 const wp = (...args) =>
   execFileSync('sh', ['bin/wp.sh', ...args], {
     encoding: 'utf8',
@@ -128,7 +128,7 @@ test('says when the chatbot is not live or cannot be checked, and tells the serv
 test('only an administrator can open or save it, and a save needs its nonce', async ({ page }) => {
   await logIn(page);
   await save(page, { link: 'shear-bliss' });
-  const forged = { option_page: 'australian-business-chatbot', action: 'update', 'aubizchat_settings[link]': 'not-there' };
+  const forged = { option_page: 'australian-business-chatbot-by-hoopak', action: 'update', 'aubizchat_settings[link]': 'not-there' };
   expect((await page.request.post('/wp-admin/options.php', { form: forged })).status()).toBe(403);
   await page.context().clearCookies();
   await logIn(page, 'editor');

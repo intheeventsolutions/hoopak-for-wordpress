@@ -4,7 +4,7 @@
   "port": 8899,
   "testsEnvironment": false,
   "plugins": [
-    "./dist/australian-business-chatbot",
+    "./dist/australian-business-chatbot-by-hoopak",
     "https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip"
   ],
   "mappings": { "wp-content/mu-plugins": "./tests/mu-plugins" }

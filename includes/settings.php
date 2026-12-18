@@ -9,15 +9,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const AUBIZCHAT_PAGE = 'australian-business-chatbot';
+const AUBIZCHAT_PAGE = 'australian-business-chatbot-by-hoopak';
 
 /**
  * Adds the page to the Settings menu.
  */
 function aubizchat_menu() {
 	add_options_page(
-		__( 'Business Chatbot', 'australian-business-chatbot' ),
-		__( 'Business Chatbot', 'australian-business-chatbot' ),
+		__( 'Business Chatbot', 'australian-business-chatbot-by-hoopak' ),
+		__( 'Business Chatbot', 'australian-business-chatbot-by-hoopak' ),
 		'manage_options',
 		AUBIZCHAT_PAGE,
 		'aubizchat_render_page'
@@ -33,7 +33,7 @@ add_action( 'admin_menu', 'aubizchat_menu' );
  */
 function aubizchat_action_links( $links ) {
 	$url = admin_url( 'options-general.php?page=' . AUBIZCHAT_PAGE );
-	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'australian-business-chatbot' ) . '</a>' );
+	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'australian-business-chatbot-by-hoopak' ) . '</a>' );
 	return $links;
 }
 add_filter( 'plugin_action_links_' . plugin_basename( AUBIZCHAT_FILE ), 'aubizchat_action_links' );
@@ -51,11 +51,11 @@ function aubizchat_admin_init() {
 		)
 	);
 	wp_add_privacy_policy_content(
-		__( 'Business Chatbot', 'australian-business-chatbot' ),
+		__( 'Business Chatbot', 'australian-business-chatbot-by-hoopak' ),
 		wp_kses_post(
 			sprintf(
 				/* translators: 1: the service's name, 2: its privacy policy's address. */
-				__( 'This website has a chatbot provided by %1$s. Your browser loads it from %1$s, which receives your IP address and the address of this website. If you use the chatbot, what you type goes to %1$s so it can answer you and pass questions on to us, and it keeps a random id in a cookie to show your conversation again. See the <a href="%2$s">%1$s privacy policy</a>.', 'australian-business-chatbot' ),
+				__( 'This website has a chatbot provided by %1$s. Your browser loads it from %1$s, which receives your IP address and the address of this website. If you use the chatbot, what you type goes to %1$s so it can answer you and pass questions on to us, and it keeps a random id in a cookie to show your conversation again. See the <a href="%2$s">%1$s privacy policy</a>.', 'australian-business-chatbot-by-hoopak' ),
 				AUBIZCHAT_PRODUCT_NAME,
 				esc_url( AUBIZCHAT_PRIVACY_URL )
 			)
@@ -84,7 +84,7 @@ function aubizchat_sanitise( $input ) {
 			'link',
 			sprintf(
 				/* translators: 1: the service's name, 2: an example link. */
-				__( "That isn't a %1\$s chat link, so it wasn't saved. It looks like %2\$s.", 'australian-business-chatbot' ),
+				__( "That isn't a %1\$s chat link, so it wasn't saved. It looks like %2\$s.", 'australian-business-chatbot-by-hoopak' ),
 				AUBIZCHAT_PRODUCT_NAME,
 				AUBIZCHAT_APP_ORIGIN . '/c/your-business'
 			)
@@ -112,7 +112,7 @@ function aubizchat_sanitise( $input ) {
 			'hide',
 			sprintf(
 				/* translators: %s: the lines that aren't page addresses. */
-				__( "These aren't page addresses, so they weren't saved: %s", 'australian-business-chatbot' ),
+				__( "These aren't page addresses, so they weren't saved: %s", 'australian-business-chatbot-by-hoopak' ),
 				implode( ', ', array_slice( $bad, 0, 5 ) )
 			)
 		);
@@ -123,7 +123,7 @@ function aubizchat_sanitise( $input ) {
 			'hide-max',
 			sprintf(
 				/* translators: %d: the most pages that can be listed. */
-				__( 'You can list up to %d pages. The rest were not saved.', 'australian-business-chatbot' ),
+				__( 'You can list up to %d pages. The rest were not saved.', 'australian-business-chatbot-by-hoopak' ),
 				AUBIZCHAT_PAGES_MAX
 			)
 		);
@@ -176,16 +176,16 @@ function aubizchat_render_status( $settings ) {
 	$live = aubizchat_is_live( $settings['link'] );
 	if ( true === $live && $settings['show'] ) {
 		$type = 'success';
-		$text = __( 'Your chatbot is live. Open your website to see it. If it isn\'t there, clear the cache of any caching plugin.', 'australian-business-chatbot' );
+		$text = __( 'Your chatbot is live. Open your website to see it. If it isn\'t there, clear the cache of any caching plugin.', 'australian-business-chatbot-by-hoopak' );
 	} elseif ( true === $live ) {
 		$type = 'info';
-		$text = __( 'Your chatbot is live, but it\'s turned off on this website.', 'australian-business-chatbot' );
+		$text = __( 'Your chatbot is live, but it\'s turned off on this website.', 'australian-business-chatbot-by-hoopak' );
 	} elseif ( false === $live ) {
 		$type = 'warning';
-		$text = __( 'We couldn\'t find a live chatbot for that link. Check the link, and that your chatbot is published.', 'australian-business-chatbot' );
+		$text = __( 'We couldn\'t find a live chatbot for that link. Check the link, and that your chatbot is published.', 'australian-business-chatbot-by-hoopak' );
 	} else {
 		$type = 'info';
-		$text = __( 'We couldn\'t check your chatbot just now. Your settings are saved. Open your website to see if it\'s there.', 'australian-business-chatbot' );
+		$text = __( 'We couldn\'t check your chatbot just now. Your settings are saved. Open your website to see if it\'s there.', 'australian-business-chatbot-by-hoopak' );
 	}
 	wp_admin_notice(
 		esc_html( $text ),
@@ -208,7 +208,7 @@ function aubizchat_render_page() {
 	$link     = '' === $settings['link'] ? '' : AUBIZCHAT_APP_ORIGIN . '/c/' . $settings['link'];
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Business Chatbot', 'australian-business-chatbot' ); ?></h1>
+		<h1><?php esc_html_e( 'Business Chatbot', 'australian-business-chatbot-by-hoopak' ); ?></h1>
 		<?php
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only says a save has just finished; options.php checked its nonce.
 		if ( isset( $_GET['settings-updated'] ) ) {
@@ -219,14 +219,14 @@ function aubizchat_render_page() {
 			<?php settings_fields( AUBIZCHAT_PAGE ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="aubizchat-link"><?php esc_html_e( 'Your chat link', 'australian-business-chatbot' ); ?></label></th>
+					<th scope="row"><label for="aubizchat-link"><?php esc_html_e( 'Your chat link', 'australian-business-chatbot-by-hoopak' ); ?></label></th>
 					<td>
 						<input type="text" class="regular-text" id="aubizchat-link" name="<?php echo esc_attr( $name ); ?>[link]" value="<?php echo esc_attr( $link ); ?>" maxlength="2000" aria-describedby="aubizchat-link-hint" autocomplete="off" spellcheck="false">
 						<p class="description" id="aubizchat-link-hint">
 							<?php
 							printf(
 								/* translators: 1: the service's name, 2: the page's name, 3: the button's name. */
-								esc_html__( 'In %1$s, open %2$s and press %3$s. Paste it here.', 'australian-business-chatbot' ),
+								esc_html__( 'In %1$s, open %2$s and press %3$s. Paste it here.', 'australian-business-chatbot-by-hoopak' ),
 								esc_html( AUBIZCHAT_PRODUCT_NAME ),
 								'<a href="' . esc_url( AUBIZCHAT_SHARE_URL ) . '" target="_blank" rel="noopener">' . esc_html( AUBIZCHAT_SHARE_SCREEN ) . '</a>',
 								'<strong>' . esc_html( AUBIZCHAT_COPY_LINK_LABEL ) . '</strong>'
@@ -236,23 +236,23 @@ function aubizchat_render_page() {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Show it', 'australian-business-chatbot' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Show it', 'australian-business-chatbot-by-hoopak' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[show]" value="1" <?php checked( $settings['show'] ); ?>>
-							<?php esc_html_e( 'Show the chatbot on this website', 'australian-business-chatbot' ); ?>
+							<?php esc_html_e( 'Show the chatbot on this website', 'australian-business-chatbot-by-hoopak' ); ?>
 						</label>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="aubizchat-hide"><?php esc_html_e( 'Pages to hide it on', 'australian-business-chatbot' ); ?></label></th>
+					<th scope="row"><label for="aubizchat-hide"><?php esc_html_e( 'Pages to hide it on', 'australian-business-chatbot-by-hoopak' ); ?></label></th>
 					<td>
 						<textarea class="large-text code" rows="4" id="aubizchat-hide" name="<?php echo esc_attr( $name ); ?>[hide]" aria-describedby="aubizchat-hide-hint" spellcheck="false"><?php echo esc_textarea( implode( "\n", $settings['hide'] ) ); ?></textarea>
 						<p class="description" id="aubizchat-hide-hint">
 							<?php
 							printf(
 								/* translators: %d: the most pages that can be listed. */
-								esc_html__( 'Optional. One page per line, such as /checkout, up to %d. Pages under it are hidden too. Use / for the home page only. If you use your own button to open the chat, it won\'t work on these pages.', 'australian-business-chatbot' ),
+								esc_html__( 'Optional. One page per line, such as /checkout, up to %d. Pages under it are hidden too. Use / for the home page only. If you use your own button to open the chat, it won\'t work on these pages.', 'australian-business-chatbot-by-hoopak' ),
 								absint( AUBIZCHAT_PAGES_MAX )
 							);
 							?>
@@ -265,19 +265,19 @@ function aubizchat_render_page() {
 		<p>
 			<?php
 			/* translators: %s: the service's name. */
-			printf( esc_html__( 'Change its colour, position and answers in %s. Changes show on your website without saving here again.', 'australian-business-chatbot' ), esc_html( AUBIZCHAT_PRODUCT_NAME ) );
+			printf( esc_html__( 'Change its colour, position and answers in %s. Changes show on your website without saving here again.', 'australian-business-chatbot-by-hoopak' ), esc_html( AUBIZCHAT_PRODUCT_NAME ) );
 			?>
 		</p>
 		<p>
-			<?php esc_html_e( 'Don\'t have a chatbot yet?', 'australian-business-chatbot' ); ?>
-			<a href="<?php echo esc_url( AUBIZCHAT_MARKETING_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See how it works', 'australian-business-chatbot' ); ?></a>
-			<?php esc_html_e( 'or', 'australian-business-chatbot' ); ?>
-			<a href="<?php echo esc_url( AUBIZCHAT_SIGNUP_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'sign up', 'australian-business-chatbot' ); ?></a>.
+			<?php esc_html_e( 'Don\'t have a chatbot yet?', 'australian-business-chatbot-by-hoopak' ); ?>
+			<a href="<?php echo esc_url( AUBIZCHAT_MARKETING_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See how it works', 'australian-business-chatbot-by-hoopak' ); ?></a>
+			<?php esc_html_e( 'or', 'australian-business-chatbot-by-hoopak' ); ?>
+			<a href="<?php echo esc_url( AUBIZCHAT_SIGNUP_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'sign up', 'australian-business-chatbot-by-hoopak' ); ?></a>.
 		</p>
 		<p>
-			<a href="<?php echo esc_url( 'mailto:' . AUBIZCHAT_SUPPORT_EMAIL ); ?>"><?php esc_html_e( 'Get help', 'australian-business-chatbot' ); ?></a> |
-			<a href="<?php echo esc_url( AUBIZCHAT_TERMS_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Terms of service', 'australian-business-chatbot' ); ?></a> |
-			<a href="<?php echo esc_url( AUBIZCHAT_PRIVACY_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'australian-business-chatbot' ); ?></a>
+			<a href="<?php echo esc_url( 'mailto:' . AUBIZCHAT_SUPPORT_EMAIL ); ?>"><?php esc_html_e( 'Get help', 'australian-business-chatbot-by-hoopak' ); ?></a> |
+			<a href="<?php echo esc_url( AUBIZCHAT_TERMS_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Terms of service', 'australian-business-chatbot-by-hoopak' ); ?></a> |
+			<a href="<?php echo esc_url( AUBIZCHAT_PRIVACY_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'australian-business-chatbot-by-hoopak' ); ?></a>
 		</p>
 	</div>
 	<?php
