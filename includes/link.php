@@ -3,7 +3,7 @@
  * Finds the chatbot id in what the owner pasted: their chat link, their
  * website code, or the id itself.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

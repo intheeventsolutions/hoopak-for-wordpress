@@ -1,4 +1,4 @@
-=== Australian Business Chatbot by {{productName}} ===
+=== {{productName}} Australian Business Chatbot ===
 Contributors: hoopak
 Tags: chatbot, ai chatbot, faq, customer support, australia
 Requires at least: 6.5
@@ -36,7 +36,7 @@ This plugin connects your website to {{productName}}, the service that runs the 
 
 == Installation ==
 
-1. In WordPress, go to Plugins, add a new plugin, and search for Australian Business Chatbot. Install and activate it.
+1. In WordPress, go to Plugins, add a new plugin, and search for {{productName}} Australian Business Chatbot. Install and activate it.
 2. Go to Settings, then Business Chatbot.
 3. In {{productName}}, open {{shareScreen}} and press {{copyLinkLabel}}.
 4. Paste the link in WordPress and save.

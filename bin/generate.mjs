@@ -10,7 +10,7 @@ const check = process.argv.includes('--check');
 
 const contract = JSON.parse(read('contract.json'));
 const version = /^ \* Version:\s+(\d+\.\d+\.\d+)$/m.exec(
-  read('australian-business-chatbot-by-hoopak.php'),
+  read('hoopak-australian-business-chatbot.php'),
 )?.[1];
 if (!version) throw new Error('No version in the main plugin file');
 
@@ -40,7 +40,7 @@ const contractPhp = `<?php
 /**
  * Written by bin/generate.mjs from contract.json. Don't edit it by hand.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

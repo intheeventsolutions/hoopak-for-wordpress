@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Australian Business Chatbot by Hoopak
+ * Plugin Name:       Hoopak Australian Business Chatbot
  * Description:       Answer your customers' common questions on your website, day or night. Adds your Hoopak chatbot to every page.
  * Version:           1.0.0
  * Requires at least: 6.5
@@ -9,9 +9,9 @@
  * Author URI:        https://hoopak.com.au/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       australian-business-chatbot-by-hoopak
+ * Text Domain:       hoopak-australian-business-chatbot
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

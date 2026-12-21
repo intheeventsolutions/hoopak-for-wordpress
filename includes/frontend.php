@@ -2,7 +2,7 @@
 /**
  * Adds the chatbot's script to the website.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

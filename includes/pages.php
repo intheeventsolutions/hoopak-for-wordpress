@@ -6,7 +6,7 @@
  * A page is kept as a path, such as "/blog". It covers its own page and every
  * page under it. The home page, "/", covers only itself.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,7 +2,7 @@
 /**
  * Written by bin/generate.mjs from contract.json. Don't edit it by hand.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

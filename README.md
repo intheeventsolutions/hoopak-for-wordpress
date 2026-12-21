@@ -1,4 +1,4 @@
-# Australian Business Chatbot by Hoopak
+# Hoopak Australian Business Chatbot
 
 A free WordPress plugin that adds a [Hoopak](https://hoopak.com.au/) chatbot to a website. The owner pastes their chat link, saves, and the chat button shows on every page except the ones they choose.
 
