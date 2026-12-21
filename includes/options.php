@@ -2,7 +2,7 @@
 /**
  * The plugin's one saved option.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

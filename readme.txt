@@ -1,4 +1,4 @@
-=== Australian Business Chatbot by Hoopak ===
+=== Hoopak Australian Business Chatbot ===
 Contributors: hoopak
 Tags: chatbot, ai chatbot, faq, customer support, australia
 Requires at least: 6.5
@@ -36,7 +36,7 @@ Hoopak's [terms of service](https://app.hoopak.com.au/terms) and [privacy policy
 
 == Installation ==
 
-1. In WordPress, go to Plugins, add a new plugin, and search for Australian Business Chatbot. Install and activate it.
+1. In WordPress, go to Plugins, add a new plugin, and search for Hoopak Australian Business Chatbot. Install and activate it.
 2. Go to Settings, then Business Chatbot.
 3. In Hoopak, open Share your chatbot and press Copy link.
 4. Paste the link in WordPress and save.

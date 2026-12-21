@@ -2,7 +2,7 @@
 /**
  * Removes everything the plugin saved, when it is deleted.
  *
- * @package Australian_Business_Chatbot
+ * @package Hoopak_Australian_Business_Chatbot
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
